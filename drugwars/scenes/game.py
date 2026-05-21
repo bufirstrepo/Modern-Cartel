@@ -87,10 +87,14 @@ class GameScene(Scene):
             return
         city_id = run.current_city
         hood    = run.current_neighborhood
+        t3      = getattr(self.gs, "t3_cache", None)  # None = offline → all 1.0
         result  = []
         for drug in self.gs.data.drugs.values():
             if city_id in drug.city_prices:
-                price = calculate_price(drug, city_id, hood, self.gs.data.constants)
+                price = calculate_price(
+                    drug, city_id, hood, self.gs.data.constants,
+                    server_t3=t3,
+                )
                 result.append((drug, price))
         result.sort(key=lambda x: (x[0].drug_class, x[0].name))
         self._market = result

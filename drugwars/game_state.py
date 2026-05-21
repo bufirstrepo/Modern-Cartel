@@ -20,6 +20,14 @@ from models import PlayerProfile, RunState
 _APP_NAME = "DrugWarsGlobal"
 _APP_AUTHOR = "DWG"
 
+# Lazy import — server_client is optional at import time so tests that
+# don't exercise networking don't need a live server.
+try:
+    from server_client import ServerClient as _ServerClient  # noqa: F401
+    _ServerClientType = _ServerClient
+except ImportError:
+    _ServerClientType = None  # type: ignore
+
 
 def _save_dir() -> str:
     """Return (and create if needed) the platform-specific save directory."""
@@ -39,6 +47,12 @@ class GameState:
         self.data: GameData = game_data
         self.profile: Optional[PlayerProfile] = None
         self.run: Optional[RunState] = None
+        # ServerClient reference — set by main.py after attempting connect.
+        # None = offline mode.  All methods guard against None.
+        self.server_client: Optional[object] = None
+        # Live T3 factor map fetched from master server.
+        # None = offline; economy.calculate_price treats None as all-1.0.
+        self.t3_cache: Optional[dict[str, dict[str, float]]] = None
 
     # -----------------------------------------------------------------------
     # Profile management
@@ -163,6 +177,7 @@ class GameState:
             return False
         self.run.cash -= total_cost
         self.run.inventory[drug_id] = self.run.inventory.get(drug_id, 0) + quantity
+        self._report_trade(drug_id, quantity, is_buy=True)
         return True
 
     def sell_drug(self, drug_id: str, quantity: int, price_per_unit: float) -> bool:
@@ -185,6 +200,7 @@ class GameState:
         self.run.inventory[drug_id] = owned - quantity
         if self.run.inventory[drug_id] == 0:
             del self.run.inventory[drug_id]
+        self._report_trade(drug_id, quantity, is_buy=False)
         return True
 
     # -----------------------------------------------------------------------
@@ -302,6 +318,34 @@ class GameState:
             return False
         self.run.cash -= amount
         return True
+
+    def sync_t3(self) -> None:
+        """
+        Fetch the latest T3 factor map from the master server and cache it.
+
+        Called by the scene manager approximately every 5 minutes.
+        Safe to call when offline — does nothing if server_client is None.
+        """
+        if self.server_client is None:
+            return
+        try:
+            self.t3_cache = self.server_client.fetch_t3()  # type: ignore[attr-defined]
+        except Exception:
+            pass
+
+    def _report_trade(self, drug_id: str, qty: int, is_buy: bool) -> None:
+        """Fire-and-forget trade report to the master server."""
+        if self.server_client is None or self.run is None:
+            return
+        try:
+            self.server_client.report_trade(  # type: ignore[attr-defined]
+                self.run.current_city,
+                drug_id,
+                qty,
+                is_buy,
+            )
+        except Exception:
+            pass
 
     def set_server_mode(self, mode: str) -> None:
         """
