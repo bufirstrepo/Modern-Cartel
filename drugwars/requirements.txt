@@ -1,0 +1,4 @@
+pygame-ce==2.5.3
+platformdirs==4.3.6
+pytest==8.3.5
+pytest-cov==6.1.0

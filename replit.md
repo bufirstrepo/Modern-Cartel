@@ -1,45 +1,118 @@
-# [Project name]
+# Drug Wars Global
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+A modernized worldwide multiplayer port of the classic 1984 Drug Wars game. 13 cities, 6 neighborhoods each, 20 drugs, 30 weapons across 6 tiers (including nuclear), steroid self-use system with organ damage, 4-tier heat system, and a master-server architecture with Trade Hall, War Zone, and Friend Room modes.
 
 ## Run & Operate
 
+### Python game (primary)
+- `cd drugwars && python -m pytest tests/ -v` — run full test suite (144 tests)
+- `cd drugwars && python main.py` — launch the game (Stage 4+ only)
+- Python 3.12, pygame-ce, platformdirs, pytest
+
+### Node.js workspace (supporting infrastructure)
 - `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
 - `pnpm run typecheck` — full typecheck across all packages
-- `pnpm run build` — typecheck + build all packages
-- `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
-- `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
-- Required env: `DATABASE_URL` — Postgres connection string
+- `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas
 
 ## Stack
 
-- pnpm workspaces, Node.js 24, TypeScript 5.9
-- API: Express 5
-- DB: PostgreSQL + Drizzle ORM
-- Validation: Zod (`zod/v4`), `drizzle-zod`
-- API codegen: Orval (from OpenAPI spec)
-- Build: esbuild (CJS bundle)
+- **Language:** Python 3.12
+- **Rendering:** pygame-ce (Stage 4+)
+- **Save system:** platformdirs (cross-platform save dirs)
+- **Testing:** pytest + pytest-cov
+- **Node workspace:** pnpm, Node.js 24, TypeScript 5.9, Express 5 (API server for future master server)
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+```
+drugwars/
+├── models.py           # All dataclasses (Weapon, Drug, City, RunState, PlayerProfile, ...)
+├── data_loader.py      # Loads all 5 JSON files → typed dataclass instances + GameData container
+├── game_state.py       # GameState: owns RunState + PlayerProfile, all mutation methods
+├── main.py             # Entry point (Stage 4)
+├── scene_manager.py    # Scene routing (Stage 4)
+├── asset_loader.py     # Pygame image loader + colored-rect fallback (Stage 4)
+├── server_client.py    # Master server connection + offline fallback (Stage Final)
+├── data/               # 5 canonical JSON files (source of truth — do not edit in code)
+│   ├── constants.json  # All tunable balance values
+│   ├── cities.json     # 13 cities × 6 neighborhoods + travel routes
+│   ├── weapons.json    # 30 weapons across 6 tiers
+│   ├── drugs.json      # 20 drugs × 13 cities = 260 base prices
+│   └── events.json     # 48 random/triggered event definitions
+├── systems/            # Pure Python — zero pygame imports
+│   ├── economy.py      # Pricing formula, bank interest, loan shark interest
+│   ├── travel.py       # Travel cost formula, risk multiplier, intra-city events
+│   ├── combat.py       # Hit roll, jam check, damage roll, escape roll
+│   ├── heat.py         # 4-tier heat tracking and decay rules
+│   ├── steroids.py     # Cycle mechanics, organ damage, buff/debuff
+│   ├── labs.py         # Lab production + destruction (Stage 2 next)
+│   ├── loan_shark.py   # Debt, interest, hit squads (Stage 2 next)
+│   ├── corpse_loot.py  # War Zone dead body persistence (Stage 2 next)
+│   └── server_sync.py  # T3 market sync + offline fallback (Stage Final)
+├── scenes/             # All pygame interaction lives here (Stage 5+)
+│   ├── menu.py
+│   ├── character_select.py
+│   ├── game.py         # Main city/neighborhood view
+│   ├── travel.py
+│   ├── encounter.py
+│   ├── bank.py
+│   ├── clinic.py
+│   ├── lab.py
+│   ├── game_over.py
+│   └── server_lobby.py
+├── assets/             # User-generated images (see ASSETS.md). Colored-rect fallback until populated.
+└── tests/
+    ├── test_data_loader.py   # Stage 1: 53 tests
+    └── test_systems.py       # Stage 2: 91 tests
+```
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- **Pure-Python rule:** `game_state.py` and everything in `systems/` MUST NOT import pygame. This keeps all game logic unit-testable without a display.
+- **GameState is the only mutation point:** Scenes and systems never touch RunState/PlayerProfile fields directly — all changes go through `GameState` methods.
+- **All balance values live in data/constants.json:** No magic numbers in code. Every tunable is a named constant pulled from the JSON.
+- **Events are raw dicts:** The 48 events are heterogeneous enough that no single dataclass fits all subtypes. Systems parse the fields they need.
+- **Asset loader has a colored-rect fallback:** Game runs end-to-end before any images exist. Images drop into `assets/` and replace fallback rectangles automatically.
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+- 13 real cities × 6 neighborhoods, worldwide drug arbitrage gameplay
+- 20 tradeable drugs with 260 distinct base prices
+- 30 weapons (Tier 1 melee → Tier 6 nuclear)
+- 4-tier heat system (Local / FBI / Military / International)
+- Steroid self-use system with cycle buffs and organ damage
+- Lab manufacturing (regional specialties, destructible)
+- Online multiplayer: Trade Hall, War Zone, Friend Room, Offline modes
+- War Zone nukes trigger server wipe events
+
+## Build stages
+
+- ✅ **Stage 1: Foundation** — models, data loader, 53 tests passing
+- ✅ **Stage 2: Core Systems** — economy, travel, combat, heat, steroids, 91 tests passing
+- 🔲 **Stage 3: GameState + Save/Load** — remaining system modules (labs, loan_shark, corpse_loot), full save/load tests
+- 🔲 **Stage 4: AssetLoader + Pygame Skeleton** — pygame window, scene manager skeleton, asset loader with fallback
+- 🔲 **Stage 5+: Scenes** — MenuScene first, then CharacterSelect, GameScene, etc.
+- 🔲 **Stage Final: Master Server** — server_client.py + VPS deployment
 
 ## User preferences
 
-_Populate as you build — explicit user instructions worth remembering across sessions._
+- Python + Pygame stack per DESIGN.md §2 (not a web port)
+- Design is locked in DESIGN.md v2.2 — do not invent mechanics
+- User generates all images manually — code never calls image generation APIs
+- Build one stage at a time with tests at each checkpoint
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
+- Run tests from `drugwars/` directory: `cd drugwars && python -m pytest tests/ -v`
+- `game_state.py` and `systems/` must never import pygame — enforce with grep check
+- All balance numbers come from `data/constants.json` — never hardcode them
+- The 5 data JSON files are the user's balance tuning surface — do not modify them in code
+- Kabul has no bank and no healing — it's a death zone (DESIGN.md §4.1)
+- London MDMA/cocaine premiums are already baked into drugs.json base prices
+- Travel routes are asymmetrically keyed in cities.json — use `GameData.route_key()` for lookups
 
 ## Pointers
 
-- See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details
+- `DESIGN.md` — complete game design, 22 sections, all mechanics locked
+- `ASSETS.md` — 239-asset image manifest, user generates images manually
+- See the `pnpm-workspace` skill for Node.js workspace structure

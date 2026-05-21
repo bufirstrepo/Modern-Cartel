@@ -1,0 +1,571 @@
+{
+  "_comment": "Drug Wars Global — Random event definitions. Pulled from DESIGN.md §9 and §15, plus event illustration list in ASSETS.md §11. Each event has trigger conditions, weight in its pool, and outcomes. Numeric values are initial balance — tune via playtesting.",
+  "_version": "1.0",
+  "_notes": "Event pools: 'intra_city' (20% chance per intra-city travel, see DESIGN.md §15), 'travel_city_to_city' (chance per long travel), 'in_market' (chance per game day in a city), 'heat_triggered' (chance scales with heat tier), 'lab_event' (chance per day per lab owned).",
+
+  "events": {
+
+    "_intra_city_pool": {
+      "_comment": "Triggers 20% of the time on any intra-city travel action. Weights normalize within this pool.",
+      "pool_id": "intra_city",
+      "trigger_probability": 0.20
+    },
+
+    "mugging": {
+      "pool": "intra_city",
+      "weight": 15,
+      "name": "Mugging",
+      "description": "A group corners the player in the alley. They want everything.",
+      "type": "combat",
+      "enemy_tier": "local",
+      "enemy_count_min": 2,
+      "enemy_count_max": 3,
+      "enemy_weapons": ["knife", "bat"],
+      "outcomes": {
+        "win": {"cash_gain_min": 50, "cash_gain_max": 500},
+        "escape": {"heat_local": 3},
+        "loss": {"cash_loss_pct_min": 0.30, "cash_loss_pct_max": 0.60, "drug_loss_pct": 0.20}
+      }
+    },
+
+    "informant_tip": {
+      "pool": "intra_city",
+      "weight": 12,
+      "name": "Informant Tip",
+      "description": "A nervous stranger offers a tip about prices in this city for a small bribe.",
+      "type": "info",
+      "outcomes": {
+        "accept": {"cash_cost": 100, "reveals_city_prices": true, "heat_local": 5},
+        "decline": {}
+      }
+    },
+
+    "undercover_cop": {
+      "pool": "intra_city",
+      "weight": 12,
+      "name": "Undercover Cop",
+      "description": "Someone is asking questions you do not want to answer.",
+      "type": "choice",
+      "outcomes": {
+        "engage": {"heat_local": 10, "heat_fbi": 5, "encounter_chance": 0.40},
+        "walk_away": {"heat_local": 2}
+      }
+    },
+
+    "rare_steroid_offer": {
+      "pool": "intra_city",
+      "weight": 8,
+      "name": "Rare Steroid Offer",
+      "description": "A back-alley vendor offers one of the harder-to-find compounds at a discount. Quality is uncertain.",
+      "type": "purchase",
+      "compound_pool": ["test", "deca", "tren", "anavar", "winstrol", "hgh"],
+      "quantity_min": 1,
+      "quantity_max": 3,
+      "discount": 0.30,
+      "dirty_chance": 0.60
+    },
+
+    "nothing_intra": {
+      "pool": "intra_city",
+      "weight": 53,
+      "name": "Nothing",
+      "description": "Uneventful trip across town.",
+      "type": "null"
+    },
+
+    "_travel_pool": {
+      "_comment": "Triggers on city-to-city travel only. Probability per leg.",
+      "pool_id": "travel_city_to_city",
+      "trigger_probability": 0.25
+    },
+
+    "supply_shortage": {
+      "pool": "travel_city_to_city",
+      "weight": 10,
+      "name": "Supply Shortage",
+      "description": "A drought hits one drug in the destination city. Prices spike.",
+      "type": "market_event",
+      "affects_drugs_random_count": 1,
+      "price_multiplier_min": 1.5,
+      "price_multiplier_max": 2.5,
+      "duration_days": 5
+    },
+
+    "festival_demand": {
+      "pool": "travel_city_to_city",
+      "weight": 10,
+      "name": "Festival in Town",
+      "description": "A music festival, holiday, or major event spikes party drug demand.",
+      "type": "market_event",
+      "affects_drugs": ["mdma", "cocaine", "ketamine", "lsd", "mushrooms"],
+      "price_multiplier_min": 1.4,
+      "price_multiplier_max": 2.0,
+      "duration_days": 3
+    },
+
+    "cartel_war": {
+      "pool": "travel_city_to_city",
+      "weight": 8,
+      "name": "Cartel War",
+      "description": "Rival factions are killing each other in the streets. Prices crash on some, spike on others.",
+      "type": "market_event",
+      "applies_in_cities": ["medellin", "mexico_city", "tijuana", "manila"],
+      "affects_drugs": ["cocaine", "meth", "yaba"],
+      "price_multiplier_min": 0.50,
+      "price_multiplier_max": 1.80,
+      "heat_increase_local": 15,
+      "duration_days": 7
+    },
+
+    "smuggling_caught": {
+      "pool": "travel_city_to_city",
+      "weight": 5,
+      "name": "Customs Seizure",
+      "description": "Customs found something they should not have.",
+      "type": "loss",
+      "trigger_conditions": {"carrying_drugs": true},
+      "outcomes": {
+        "drug_loss_pct_min": 0.25,
+        "drug_loss_pct_max": 0.50,
+        "heat_fbi": 15,
+        "heat_international": 5
+      }
+    },
+
+    "smuggling_success": {
+      "pool": "travel_city_to_city",
+      "weight": 10,
+      "name": "Clean Crossing",
+      "description": "The shipment moved without issue. Reputation grows.",
+      "type": "gain",
+      "trigger_conditions": {"carrying_drugs": true},
+      "outcomes": {
+        "reputation_gain": 2
+      }
+    },
+
+    "lost_shipment": {
+      "pool": "travel_city_to_city",
+      "weight": 4,
+      "name": "Lost Shipment",
+      "description": "Part of the cargo went missing during transit.",
+      "type": "loss",
+      "trigger_conditions": {"carrying_drugs": true},
+      "outcomes": {
+        "drug_loss_pct_min": 0.15,
+        "drug_loss_pct_max": 0.35
+      }
+    },
+
+    "random_windfall": {
+      "pool": "travel_city_to_city",
+      "weight": 3,
+      "name": "Random Windfall",
+      "description": "An associate paid back an old debt at the airport.",
+      "type": "gain",
+      "outcomes": {
+        "cash_gain_min": 500,
+        "cash_gain_max": 5000
+      }
+    },
+
+    "_heat_triggered_pool": {
+      "_comment": "Each heat tier independently rolls per game day. Higher heat = higher probability.",
+      "pool_id": "heat_triggered"
+    },
+
+    "cop_chase": {
+      "pool": "heat_triggered",
+      "heat_tier": "local",
+      "heat_threshold": 30,
+      "base_probability_per_day": 0.10,
+      "name": "Cop Chase",
+      "description": "Patrol spotted you. Run or fight.",
+      "type": "combat",
+      "enemy_tier": "local",
+      "enemy_count_min": 1,
+      "enemy_count_max": 3
+    },
+
+    "fbi_sting": {
+      "pool": "heat_triggered",
+      "heat_tier": "fbi",
+      "heat_threshold": 40,
+      "base_probability_per_day": 0.08,
+      "name": "FBI Sting",
+      "description": "A coordinated operation. Multiple agents close in.",
+      "type": "combat",
+      "enemy_tier": "fbi",
+      "enemy_count_min": 3,
+      "enemy_count_max": 5,
+      "outcomes_loss": {"arrest_chance": 0.70}
+    },
+
+    "military_checkpoint": {
+      "pool": "heat_triggered",
+      "heat_tier": "military",
+      "heat_threshold": 30,
+      "base_probability_per_day": 0.06,
+      "name": "Military Checkpoint",
+      "description": "Soldiers at a checkpoint pulling vehicles over.",
+      "type": "combat",
+      "enemy_tier": "military",
+      "enemy_count_min": 4,
+      "enemy_count_max": 6
+    },
+
+    "dea_raid": {
+      "pool": "heat_triggered",
+      "heat_tier": "international",
+      "heat_threshold": 25,
+      "base_probability_per_day": 0.05,
+      "name": "DEA Raid",
+      "description": "DEA breached your location.",
+      "type": "combat",
+      "enemy_tier": "military",
+      "enemy_count_min": 4,
+      "enemy_count_max": 6,
+      "destroys_labs_in_city": true
+    },
+
+    "interpol_intercept": {
+      "pool": "heat_triggered",
+      "heat_tier": "international",
+      "heat_threshold": 40,
+      "base_probability_per_day": 0.04,
+      "name": "Interpol Intercept",
+      "description": "Interpol is waiting at the airport.",
+      "type": "combat",
+      "enemy_tier": "military",
+      "enemy_count_min": 3,
+      "enemy_count_max": 5,
+      "trigger_on_travel": true
+    },
+
+    "_lab_pool": {
+      "_comment": "Per-lab daily roll for lab events. Each owned lab rolls independently.",
+      "pool_id": "lab_event",
+      "trigger_probability_per_day_per_lab": 0.08
+    },
+
+    "lab_raid": {
+      "pool": "lab_event",
+      "weight": 15,
+      "name": "Lab Raid",
+      "description": "Authorities raided the lab.",
+      "type": "lab_destroy",
+      "scales_with_heat_tier": "fbi"
+    },
+
+    "lab_fire": {
+      "pool": "lab_event",
+      "weight": 8,
+      "name": "Lab Fire",
+      "description": "Chemical fire destroyed the lab.",
+      "type": "lab_destroy"
+    },
+
+    "supplier_problem": {
+      "pool": "lab_event",
+      "weight": 20,
+      "name": "Supplier Problem",
+      "description": "Precursor supplier missed delivery.",
+      "type": "lab_pause",
+      "duration_days_min": 2,
+      "duration_days_max": 5
+    },
+
+    "quality_boost": {
+      "pool": "lab_event",
+      "weight": 15,
+      "name": "Quality Breakthrough",
+      "description": "A new process improved product purity.",
+      "type": "lab_buff",
+      "output_multiplier_min": 1.2,
+      "output_multiplier_max": 1.5,
+      "duration_days_min": 7,
+      "duration_days_max": 14
+    },
+
+    "nothing_lab": {
+      "pool": "lab_event",
+      "weight": 42,
+      "name": "Quiet Day",
+      "description": "Production normal.",
+      "type": "null"
+    },
+
+    "_steroid_pool": {
+      "_comment": "Triggered by steroid cycle state per day on cycle.",
+      "pool_id": "steroid_event"
+    },
+
+    "cycle_peak": {
+      "pool": "steroid_event",
+      "trigger_conditions": {"days_on_cycle_min": 7},
+      "base_probability_per_day": 0.10,
+      "name": "Cycle Peak",
+      "description": "You feel unstoppable. Combat buffs amplified for 24 hours.",
+      "type": "buff",
+      "combat_buff_bonus": 5,
+      "duration_days": 1
+    },
+
+    "organ_failure_warning": {
+      "pool": "steroid_event",
+      "trigger_conditions": {"any_organ_health_max": 30},
+      "base_probability_per_day": 0.20,
+      "name": "Organ Failure Warning",
+      "description": "Sharp pain. Pissing blood. Time to see a doctor.",
+      "type": "warning",
+      "outcomes": {
+        "health_immediate_loss": 10
+      }
+    },
+
+    "dirty_gear_bad_batch": {
+      "pool": "steroid_event",
+      "trigger_conditions": {"any_compound_dirty": true},
+      "base_probability_per_day": 0.08,
+      "name": "Bad Batch",
+      "description": "Last vial was worse than expected. Organ damage doubled for today.",
+      "type": "debuff",
+      "organ_damage_multiplier_today": 2.0
+    },
+
+    "cycle_crash": {
+      "pool": "steroid_event",
+      "trigger_conditions": {"days_since_cycle_end_max": 7},
+      "base_probability_per_day": 0.05,
+      "name": "Cycle Crash",
+      "description": "Post-cycle hormonal crash. Reduced combat performance.",
+      "type": "debuff",
+      "combat_buff_penalty": -5,
+      "duration_days_min": 3,
+      "duration_days_max": 7
+    },
+
+    "_npc_pool": {
+      "_comment": "Encounter pool for misc NPC events outside the intra-city pool.",
+      "pool_id": "npc_event"
+    },
+
+    "dealer_offer": {
+      "pool": "npc_event",
+      "trigger_probability_per_day": 0.10,
+      "name": "Dealer Offer",
+      "description": "A dealer offers product below market.",
+      "type": "purchase",
+      "discount_min": 0.10,
+      "discount_max": 0.30,
+      "quantity_min": 5,
+      "quantity_max": 50
+    },
+
+    "found_drugs": {
+      "pool": "npc_event",
+      "trigger_probability_per_day": 0.03,
+      "name": "Found Drugs",
+      "description": "Someone left a stash behind.",
+      "type": "gain",
+      "drug_quantity_min": 1,
+      "drug_quantity_max": 10
+    },
+
+    "addict_encounter": {
+      "pool": "npc_event",
+      "trigger_probability_per_day": 0.06,
+      "name": "Addict Encounter",
+      "description": "Someone desperate is begging to buy something at any price.",
+      "type": "sale_premium",
+      "price_multiplier_min": 1.5,
+      "price_multiplier_max": 2.5,
+      "max_quantity": 5
+    },
+
+    "corrupt_cop": {
+      "pool": "npc_event",
+      "trigger_probability_per_day": 0.04,
+      "trigger_conditions": {"heat_local_min": 20},
+      "name": "Corrupt Cop",
+      "description": "An officer offers to forget what they saw, for a price.",
+      "type": "bribe",
+      "cost_min": 500,
+      "cost_max": 5000,
+      "heat_local_reduction": 30
+    },
+
+    "bribe_official": {
+      "pool": "npc_event",
+      "trigger_probability_per_day": 0.03,
+      "trigger_conditions": {"heat_fbi_min": 30},
+      "name": "Bribe Official",
+      "description": "A government official is willing to look the other way.",
+      "type": "bribe",
+      "cost_min": 5000,
+      "cost_max": 50000,
+      "heat_fbi_reduction": 25
+    },
+
+    "loan_shark_visit": {
+      "pool": "npc_event",
+      "trigger_probability_per_day": 0.08,
+      "trigger_conditions": {"debt_min": 1000},
+      "name": "Loan Shark Visit",
+      "description": "Your associate from the bank wants a word.",
+      "type": "reminder"
+    },
+
+    "rival_attack": {
+      "pool": "npc_event",
+      "trigger_probability_per_day": 0.05,
+      "trigger_conditions": {"reputation_min": 30},
+      "name": "Rival Attack",
+      "description": "A rival dealer makes a move on your territory.",
+      "type": "combat",
+      "enemy_tier": "local",
+      "enemy_count_min": 2,
+      "enemy_count_max": 4
+    },
+
+    "gang_war": {
+      "pool": "npc_event",
+      "trigger_probability_per_day": 0.03,
+      "trigger_conditions": {"reputation_min": 50},
+      "name": "Gang War",
+      "description": "Open warfare in the streets. Pick a side or run.",
+      "type": "combat",
+      "enemy_tier": "local",
+      "enemy_count_min": 4,
+      "enemy_count_max": 8
+    },
+
+    "robbery_attempt": {
+      "pool": "npc_event",
+      "trigger_probability_per_day": 0.04,
+      "trigger_conditions": {"cash_min": 10000},
+      "name": "Robbery Attempt",
+      "description": "Someone knows you are carrying.",
+      "type": "combat",
+      "enemy_tier": "local",
+      "enemy_count_min": 1,
+      "enemy_count_max": 2,
+      "enemy_weapons": ["glock", "knife"]
+    },
+
+    "weapon_jam": {
+      "pool": "npc_event",
+      "trigger_probability_per_day": 0.00,
+      "name": "Weapon Jam",
+      "description": "Handled inline during combat — see DESIGN.md §11.5 jam_chance mechanic.",
+      "type": "inline_combat"
+    },
+
+    "overdose": {
+      "pool": "steroid_event",
+      "trigger_conditions": {"any_organ_health_max": 10},
+      "base_probability_per_day": 0.30,
+      "name": "Overdose",
+      "description": "The cycle pushed too hard. Critical health event.",
+      "type": "death_risk",
+      "outcomes": {
+        "death_chance": 0.50,
+        "health_immediate_loss": 50
+      }
+    },
+
+    "clinic_visit": {
+      "pool": "interactive",
+      "name": "Clinic Visit",
+      "description": "Player chooses to visit clinic — see ClinicScene.",
+      "type": "ui_action"
+    },
+
+    "cycle_start": {
+      "pool": "interactive",
+      "name": "Start Cycle",
+      "description": "Player initiates steroid cycle from inventory.",
+      "type": "ui_action"
+    },
+
+    "lab_upgrade": {
+      "pool": "interactive",
+      "name": "Lab Upgrade",
+      "description": "Player invests in lab improvements.",
+      "type": "ui_action"
+    },
+
+    "bank_deposit": {
+      "pool": "interactive",
+      "name": "Bank Deposit",
+      "description": "Player banks cash — see BankScene.",
+      "type": "ui_action"
+    },
+
+    "safehouse_compromised": {
+      "pool": "heat_triggered",
+      "heat_tier": "fbi",
+      "heat_threshold": 60,
+      "base_probability_per_day": 0.05,
+      "name": "Safehouse Compromised",
+      "description": "Your safehouse has been raided. Lose stashed inventory.",
+      "type": "loss",
+      "outcomes": {
+        "inventory_loss_pct": 0.50
+      }
+    },
+
+    "inform_bust": {
+      "pool": "heat_triggered",
+      "heat_tier": "fbi",
+      "heat_threshold": 50,
+      "base_probability_per_day": 0.04,
+      "name": "Informant Bust",
+      "description": "Someone you trusted talked.",
+      "type": "arrest_risk",
+      "outcomes": {
+        "arrest_chance": 0.40,
+        "heat_fbi": 20
+      }
+    },
+
+    "jail_time": {
+      "pool": "consequence",
+      "name": "Jail Time",
+      "description": "Outcome of arrest — see arrest mechanics in DESIGN.md §11.4.",
+      "type": "arrest_outcome"
+    },
+
+    "bust_out": {
+      "pool": "consequence",
+      "name": "Bust Out Attempt",
+      "description": "Rare chance to escape jail. Triggered by high reputation.",
+      "type": "escape_outcome"
+    },
+
+    "market_crash": {
+      "pool": "global_event",
+      "trigger_probability_per_day": 0.005,
+      "name": "Market Crash",
+      "description": "Server-wide price collapse on one drug class.",
+      "type": "market_event",
+      "affects_drug_class_random": true,
+      "price_multiplier": 0.40,
+      "duration_days": 7
+    },
+
+    "nuke_warning": {
+      "pool": "server_event",
+      "name": "Nuke Warning",
+      "description": "Another player deployed nuclear. War Zone countdown begins.",
+      "type": "server_broadcast"
+    },
+
+    "server_wipe": {
+      "pool": "server_event",
+      "name": "Server Wipe",
+      "description": "War Zone reset complete.",
+      "type": "server_wipe"
+    }
+  }
+}

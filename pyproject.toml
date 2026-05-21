@@ -1,0 +1,11 @@
+[project]
+name = "repl-nix-workspace"
+version = "0.1.0"
+description = "Add your description here"
+requires-python = ">=3.12"
+dependencies = [
+    "platformdirs>=4.9.6",
+    "pygame-ce>=2.5.7",
+    "pytest>=9.0.3",
+    "pytest-cov>=7.1.0",
+]
