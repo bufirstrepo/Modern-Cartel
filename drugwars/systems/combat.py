@@ -67,7 +67,7 @@ def steroid_combat_buff(run: RunState, constants: GameConstants) -> int:
         return 0
     n = len(run.cycle_compounds)
     buff = n * constants.combat["steroid_buff_per_compound"]
-    if n >= constants.combat.get("max_stack_size", 3):
+    if n >= constants.steroids["max_stack_size"]:
         buff += constants.combat["steroid_3_stack_bonus"]
     return buff
 

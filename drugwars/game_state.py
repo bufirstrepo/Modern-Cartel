@@ -414,9 +414,7 @@ class GameState:
         assert self.run is not None, "apply_arrest called with no active run"
         constants = self.data.constants.economy
         self.run.cash *= 1.0 - constants["arrest_cash_loss_percentage"]
-        if self.run.heat_fbi >= self.data.constants.customs["enforcement_levels"].get(
-            self.run.current_city, 50
-        ):
+        if self.run.heat_fbi >= self.data.constants.economy["bank_seizure_fbi_heat_threshold"]:
             self.run.bank *= 1.0 - constants["bank_seizure_percentage"]
         self.run.weapons = []
         self.run.inventory = {}
