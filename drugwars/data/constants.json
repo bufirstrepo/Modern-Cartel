@@ -142,6 +142,16 @@
     "offline_fallback_enabled": true
   },
 
+  "healing": {
+    "clinic_base_cost": 3000,
+    "clinic_cost_per_hp": 100,
+    "clinic_heals_organs": true,
+    "hospital_base_cost": 1500,
+    "hospital_cost_per_hp": 50,
+    "hospital_organ_heal_pct": 0.60,
+    "buyback_insurance_cost_display": 1000000
+  },
+
   "concealability": {
     "tier_concealability_default": {
       "1": 95,

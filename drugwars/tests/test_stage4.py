@@ -338,7 +338,8 @@ class TestCharacterSelectScene:
                                    unicode="", scancode=0)
         for _ in range(24):
             scene.handle_event(right)
-        assert scene._portrait == 1  # wrapped back to 1
+        # _port_idx is 0-based; after 24 rights it wraps back to 0 (portrait 1)
+        assert scene._port_idx == 0
 
     def test_confirm_all_steps_creates_run(self, gd):
         from scenes.character_select import CharacterSelectScene

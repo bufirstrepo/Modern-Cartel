@@ -91,7 +91,7 @@ drugwars/
 - ✅ **Stage 2: Core Systems** — economy, travel, combat, heat, steroids, 91 tests passing
 - ✅ **Stage 3: GameState + Save/Load** — labs, loan_shark, corpse_loot, full save/load round-trip tests, 66 tests passing (210 total)
 - ✅ **Stage 4: AssetLoader + Pygame Skeleton** — asset_loader.py (image load + colored-rect fallback, cache), scene_manager.py (headless-capable game loop, all 10 scenes registered), main.py (SDL dummy guard), 10 scene stubs satisfying Scene contract, 34 tests passing (244 total)
-- 🔲 **Stage 5+: Scenes** — MenuScene first, then CharacterSelect, GameScene, etc.
+- ✅ **Stage 5: Scenes** — full buy/sell market loop (GameScene), portrait grid (CharacterSelectScene), route listing with costs (TravelScene), numeric-input bank (BankScene), city-aware clinic/hospital (ClinicScene), polished menu (MenuScene); 42 tests passing (286 total)
 - 🔲 **Stage Final: Master Server** — server_client.py + VPS deployment
 
 ## User preferences

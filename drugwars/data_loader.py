@@ -60,6 +60,7 @@ def load_constants() -> GameConstants:
         intra_city_events=raw["intra_city_events"],
         server=raw["server"],
         concealability=raw["concealability"],
+        healing=raw["healing"],
     )
 
 

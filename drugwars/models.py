@@ -103,6 +103,7 @@ class GameConstants:
     intra_city_events: dict
     server: dict
     concealability: dict
+    healing: dict
 
 
 # ---------------------------------------------------------------------------
