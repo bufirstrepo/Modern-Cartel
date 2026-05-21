@@ -240,6 +240,20 @@ class GameState:
         assert self.run is not None, "heal called with no active run"
         self.run.health = min(100, self.run.health + amount)
 
+    def heal_organs(self, pct: float) -> None:
+        """
+        Restore each organ toward 100 by `pct` of its current deficit.
+        E.g. pct=1.0 → full restore; pct=0.60 → 60 % of deficit restored.
+
+        Args:
+            pct: Fraction in [0.0, 1.0].
+        """
+        assert self.run is not None, "heal_organs called with no active run"
+        pct = max(0.0, min(1.0, pct))
+        self.run.liver_health  = min(100, self.run.liver_health  + round((100 - self.run.liver_health)  * pct))
+        self.run.kidney_health = min(100, self.run.kidney_health + round((100 - self.run.kidney_health) * pct))
+        self.run.cardio_health = min(100, self.run.cardio_health + round((100 - self.run.cardio_health) * pct))
+
     @property
     def is_dead(self) -> bool:
         """True if the player has 0 HP."""
@@ -275,6 +289,29 @@ class GameState:
     # -----------------------------------------------------------------------
     # Bank / economy
     # -----------------------------------------------------------------------
+
+    def spend_cash(self, amount: float) -> bool:
+        """
+        Deduct `amount` directly from cash (travel costs, purchases, etc.).
+
+        Returns:
+            True on success, False if amount exceeds cash on hand.
+        """
+        assert self.run is not None, "spend_cash called with no active run"
+        if amount <= 0 or amount > self.run.cash:
+            return False
+        self.run.cash -= amount
+        return True
+
+    def set_server_mode(self, mode: str) -> None:
+        """
+        Set the server_mode on the active run.
+
+        Args:
+            mode: One of 'offline', 'trade_hall', 'war_zone', 'friend_room'.
+        """
+        assert self.run is not None, "set_server_mode called with no active run"
+        self.run.server_mode = mode
 
     def deposit(self, amount: float) -> bool:
         """

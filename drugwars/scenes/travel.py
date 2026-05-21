@@ -100,7 +100,7 @@ class TravelScene(Scene):
         if run.cash < cost:
             self._flash(f"Need ${cost:,} — only have ${run.cash:,.0f}")
             return
-        run.cash -= cost
+        self.gs.spend_cash(cost)
         self.gs.travel_to(dest["id"])
         self._goto("game")
 

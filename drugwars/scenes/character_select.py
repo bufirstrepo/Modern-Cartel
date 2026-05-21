@@ -32,8 +32,7 @@ _PORTRAIT_ROWS = 6
 _PORT_SIZE     = (120, 120)
 _PORT_GAP      = 16
 
-_WEAPON_NAMES  = {"bat": "Nail Bat", "knife": "Switchblade", "knuckles": "Brass Knuckles"}
-_WEAPON_DESCS  = {
+_WEAPON_DESCS = {
     "bat":      "Tier 1. Wide arc, starter pick.",
     "knife":    "Tier 1. Silent, slight crit bonus.",
     "knuckles": "Tier 1. Fast, high concealability.",
@@ -225,7 +224,8 @@ class CharacterSelectScene(Scene):
 
     def _draw_weapon_select(self, surface, W, H, tf, sf, hf) -> None:
         wid   = self._weapon_ids[self._weapon_idx]
-        wname = _WEAPON_NAMES.get(wid, wid)
+        wobj  = self.gs.data.weapons.get(wid)
+        wname = wobj.name if wobj else wid
         wdesc = _WEAPON_DESCS.get(wid, "")
 
         surface.blit(tf.render("STARTER WEAPON", True, C_TITLE), (40, 60))
@@ -235,7 +235,8 @@ class CharacterSelectScene(Scene):
             offset = (i - self._weapon_idx) * 280
             x      = cx + offset
             col    = C_WHITE if i == self._weapon_idx else C_DIM
-            name   = _WEAPON_NAMES.get(w, w)
+            wobj_i = self.gs.data.weapons.get(w)
+            name   = wobj_i.name if wobj_i else w
             ws     = sf.render(name, True, col)
             surface.blit(ws, (x - ws.get_width() // 2, cy))
             if i == self._weapon_idx:

@@ -28,7 +28,8 @@ class ServerLobbyScene(Scene):
                 self._selected = (self._selected + 1) % len(_MODES)
             elif event.key in (pygame.K_RETURN, pygame.K_SPACE):
                 mode_id = _MODES[self._selected][0]
-                self.gs.run and setattr(self.gs.run, "server_mode", mode_id)
+                if self.gs.run is not None:
+                    self.gs.set_server_mode(mode_id)
                 self._goto("character_select")
             elif event.key == pygame.K_ESCAPE:
                 self._goto("menu")

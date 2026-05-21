@@ -93,14 +93,10 @@ class ClinicScene(Scene):
         if run.cash < cost:
             self._flash(f"Need ${cost:,} — only have ${run.cash:,.0f}")
             return
-        run.cash -= cost
+        self.gs.spend_cash(cost)
         self.gs.heal(opt["heal_hp"])
         if opt.get("heal_organs"):
-            pct = opt["organ_pct"]
-            # Restore organs toward 100 by pct of deficit
-            run.liver_health   = min(100, run.liver_health   + round((100 - run.liver_health)   * pct))
-            run.kidney_health  = min(100, run.kidney_health  + round((100 - run.kidney_health)  * pct))
-            run.cardio_health  = min(100, run.cardio_health  + round((100 - run.cardio_health)  * pct))
+            self.gs.heal_organs(opt["organ_pct"])
         loc = "Clinic" if opt["id"] == "clinic" else "Hospital"
         self._flash(f"{loc}: healed {opt['heal_hp']} HP. Cost ${cost:,}")
 
