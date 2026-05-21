@@ -373,25 +373,33 @@ class TestGameStateT3Wiring:
 
 class TestT3PriceIntegration:
     def test_t3_factor_raises_price(self, gd):
-        from systems.economy import calculate_price
-        drug     = gd.drugs["marijuana"]
-        city_id  = "nyc"
-        hood     = "market"
-        constants = gd.constants
-
-        base_price = calculate_price(drug, city_id, hood, constants, server_t3=None)
-        high_t3    = {"nyc": {"marijuana": 1.5}}
-        high_price = calculate_price(drug, city_id, hood, constants, server_t3=high_t3)
-        assert high_price > base_price
-
-    def test_t3_factor_lowers_price(self, gd):
+        import random
         from systems.economy import calculate_price
         drug      = gd.drugs["marijuana"]
         constants = gd.constants
+        # Same volatility roll via fixed seed — only T3 differs
+        base_price = calculate_price(drug, "nyc", "market", constants,
+                                     server_t3=None,
+                                     rng=random.Random(99))
+        high_t3    = {"nyc": {"marijuana": 1.5}}
+        high_price = calculate_price(drug, "nyc", "market", constants,
+                                     server_t3=high_t3,
+                                     rng=random.Random(99))
+        assert high_price > base_price
 
-        base_price = calculate_price(drug, "nyc", "market", constants, server_t3=None)
+    def test_t3_factor_lowers_price(self, gd):
+        import random
+        from systems.economy import calculate_price
+        drug      = gd.drugs["marijuana"]
+        constants = gd.constants
+        # Same volatility roll via fixed seed — only T3 differs
+        base_price = calculate_price(drug, "nyc", "market", constants,
+                                     server_t3=None,
+                                     rng=random.Random(99))
         low_t3     = {"nyc": {"marijuana": 0.7}}
-        low_price  = calculate_price(drug, "nyc", "market", constants, server_t3=low_t3)
+        low_price  = calculate_price(drug, "nyc", "market", constants,
+                                     server_t3=low_t3,
+                                     rng=random.Random(99))
         assert low_price < base_price
 
     def test_offline_t3_equals_neutral(self, gd):

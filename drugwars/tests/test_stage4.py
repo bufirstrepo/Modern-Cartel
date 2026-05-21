@@ -313,7 +313,7 @@ class TestMenuScene:
         scene.handle_event(enter)
         assert scene.next_scene() == "quit"
 
-    def test_new_game_goes_to_character_select(self, gd):
+    def test_new_game_goes_to_server_lobby(self, gd):
         from scenes.menu import MenuScene
         gs = GameState(gd)
         scene = MenuScene(gs)
@@ -322,7 +322,8 @@ class TestMenuScene:
         enter = pygame.event.Event(pygame.KEYDOWN, key=pygame.K_RETURN, mod=0,
                                    unicode="", scancode=0)
         scene.handle_event(enter)
-        assert scene.next_scene() == "character_select"
+        # New Game now routes through server_lobby before character_select
+        assert scene.next_scene() == "server_lobby"
 
 
 # ===========================================================================
@@ -395,9 +396,14 @@ class TestStage4Integration:
         mgr = SceneManager(window_size=(640, 360))
         mgr.init_headless(start_scene="menu")
 
-        # 1. On Menu — press Enter (New Game)
+        # 1. On Menu — press Enter (New Game) → server_lobby
         enter = pygame.event.Event(pygame.KEYDOWN, key=pygame.K_RETURN, mod=0,
                                    unicode="", scancode=0)
+        mgr.scene.handle_event(enter)
+        assert mgr.scene.next_scene() == "server_lobby"
+        mgr.transition("server_lobby")
+
+        # 1b. On ServerLobby — press Enter (Offline mode) → character_select
         mgr.scene.handle_event(enter)
         assert mgr.scene.next_scene() == "character_select"
         mgr.transition("character_select")

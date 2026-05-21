@@ -42,7 +42,7 @@ _LEFT_W    = 640
 _ROW_H     = 22
 _MARGIN    = 14
 
-_ACTION_LABELS = ["Buy", "Sell", "Move", "Travel", "Bank", "Clinic", "Lab", "Quit Run"]
+# Action routing — Bank/Clinic presence depends on the city (built per-instance)
 _ACTION_TARGETS = {
     "Travel": "travel",
     "Bank":   "bank",
@@ -50,6 +50,18 @@ _ACTION_TARGETS = {
     "Lab":    "lab",
     "Quit Run": "game_over",
 }
+
+def _build_action_labels(game_state) -> list[str]:
+    """Return the action list filtered by the current city's capabilities."""
+    run    = game_state.run
+    city   = game_state.data.cities.get(run.current_city) if run else None
+    labels = ["Buy", "Sell", "Move", "Travel"]
+    if city is None or city.has_bank:
+        labels.append("Bank")
+    if city is None or city.healing:
+        labels.append("Clinic")
+    labels.extend(["Lab", "Quit Run"])
+    return labels
 
 _DIGITS = set("0123456789")
 
@@ -64,7 +76,8 @@ class GameScene(Scene):
     def __init__(self, game_state) -> None:
         super().__init__(game_state)
         self._state   = _MAIN
-        self._action  = 0          # index into _ACTION_LABELS
+        self._actions = _build_action_labels(game_state)
+        self._action  = 0          # index into self._actions
         self._market: list[tuple[Drug, float]] = []
         self._market_cur  = 0
         self._market_off  = 0      # scroll offset
@@ -149,13 +162,13 @@ class GameScene(Scene):
             self._ev_move_hood(key)
 
     def _ev_main(self, key: int) -> None:
-        n = len(_ACTION_LABELS)
+        n = len(self._actions)
         if key == pygame.K_LEFT:
             self._action = (self._action - 1) % n
         elif key == pygame.K_RIGHT:
             self._action = (self._action + 1) % n
         elif key in (pygame.K_RETURN, pygame.K_SPACE):
-            label = _ACTION_LABELS[self._action]
+            label = self._actions[self._action]
             if label == "Buy":
                 self._state = _BUY_DRUG
                 self._market_cur = 0
@@ -470,8 +483,8 @@ class GameScene(Scene):
         pygame.draw.line(surface, C_BORDER, (0, y), (W, y), 1)
         if self._state == _MAIN:
             bf = _font(17, bold=True)
-            col_w = W // len(_ACTION_LABELS)
-            for i, lbl in enumerate(_ACTION_LABELS):
+            col_w = W // len(self._actions)
+            for i, lbl in enumerate(self._actions):
                 col = C_GOLD if i == self._action else C_GREY
                 s   = bf.render(lbl, True, col)
                 surface.blit(s, (i * col_w + (col_w - s.get_width()) // 2, y + 22))

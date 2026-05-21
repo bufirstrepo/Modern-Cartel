@@ -50,7 +50,7 @@ class MenuScene(Scene):
     def _activate(self) -> None:
         choice = _OPTIONS[self._selected]
         if choice == "New Game":
-            self._goto("character_select")
+            self._goto("server_lobby")
         elif choice == "Continue":
             if self._can_continue:
                 self._goto("game")

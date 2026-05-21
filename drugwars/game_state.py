@@ -53,6 +53,9 @@ class GameState:
         # Live T3 factor map fetched from master server.
         # None = offline; economy.calculate_price treats None as all-1.0.
         self.t3_cache: Optional[dict[str, dict[str, float]]] = None
+        # Pending server mode chosen in ServerLobbyScene before a run exists.
+        # Consumed by new_run() via CharacterSelectScene._commit().
+        self.pending_server_mode: str = "offline"
 
     # -----------------------------------------------------------------------
     # Profile management
@@ -346,6 +349,16 @@ class GameState:
             )
         except Exception:
             pass
+
+    def set_portrait(self, portrait_id: int) -> None:
+        """
+        Update the portrait selection on the active profile.
+
+        Args:
+            portrait_id: Portrait number (1-24).
+        """
+        assert self.profile is not None, "set_portrait called with no profile"
+        self.profile.portrait_id = portrait_id
 
     def set_server_mode(self, mode: str) -> None:
         """

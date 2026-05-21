@@ -14,6 +14,7 @@ import os
 import sys
 from typing import Optional
 
+import platformdirs
 import pygame
 
 from data_loader import GameData
@@ -37,6 +38,11 @@ WINDOW_W  = 1280
 WINDOW_H  = 720
 WINDOW_TITLE = "Drug Wars Global"
 TARGET_FPS = 60
+
+# Optional master-server URL.  Set DWG_SERVER_URL in the environment to enable
+# online mode (e.g. "https://myserver.replit.app").  Absent = pure offline.
+_SERVER_URL = os.environ.get("DWG_SERVER_URL", "").strip()
+_T3_SYNC_INTERVAL = 300.0   # seconds between T3 market syncs (5 min)
 
 
 class SceneManager:
@@ -76,6 +82,7 @@ class SceneManager:
         self._game_data: Optional[GameData] = None
         self._game_state: Optional[GameState] = None
         self._scene: Optional[Scene] = None
+        self._t3_timer: float = 0.0   # countdown to next T3 sync
 
     # -----------------------------------------------------------------------
     # Initialisation
@@ -96,6 +103,32 @@ class SceneManager:
         # Try to resume an existing run
         self._game_state.load_profile()
         self._game_state.load_run()
+        # Attempt master-server connection when DWG_SERVER_URL is set and
+        # a profile already exists (first-launch players connect after character
+        # creation completes).
+        if _SERVER_URL and self._game_state.profile is not None:
+            self._try_connect_server()
+
+    def _try_connect_server(self) -> None:
+        """Attempt to connect ServerClient; silently falls back to offline."""
+        gs = self._game_state
+        if gs is None or gs.profile is None:
+            return
+        try:
+            from server_client import ServerClient
+            save_dir = platformdirs.user_data_dir("DrugWarsGlobal", "DWG")
+            client   = ServerClient(
+                base_url    = _SERVER_URL,
+                profile_id  = gs.profile.profile_id,
+                save_dir    = save_dir,
+                player_name = gs.profile.player_name,
+                portrait_id = gs.profile.portrait_id,
+            )
+            if client.connect():
+                gs.server_client = client
+                gs.t3_cache      = client.fetch_t3()
+        except Exception:
+            pass
 
     def _load_scene(self, name: str) -> Scene:
         """Instantiate the named scene."""
@@ -134,6 +167,13 @@ class SceneManager:
             # --- update ----------------------------------------------------
             self._scene.update(dt)
 
+            # --- T3 market sync (every 5 minutes while connected) ----------
+            self._t3_timer += dt
+            if self._t3_timer >= _T3_SYNC_INTERVAL:
+                self._t3_timer = 0.0
+                if self._game_state:
+                    self._game_state.sync_t3()
+
             # --- draw ------------------------------------------------------
             self._scene.draw(self._surface)
             pygame.display.flip()
@@ -143,7 +183,18 @@ class SceneManager:
             if next_name == "quit":
                 running = False
             elif next_name is not None:
+                prev_profile_existed = (
+                    self._game_state and self._game_state.profile is not None
+                )
                 self._scene = self._load_scene(next_name)
+                # If this transition created a profile for the first time
+                # (i.e. we just finished character creation), attempt to
+                # connect to the master server now.
+                if (not prev_profile_existed and _SERVER_URL
+                        and self._game_state
+                        and self._game_state.profile is not None
+                        and self._game_state.server_client is None):
+                    self._try_connect_server()
 
         self._shutdown()
 

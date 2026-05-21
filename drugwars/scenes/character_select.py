@@ -135,8 +135,10 @@ class CharacterSelectScene(Scene):
         if self.gs.profile is None:
             self.gs.new_profile("Player", pid)
         else:
-            self.gs.profile.portrait_id = pid
-        self.gs.new_run(starting_city=city_id, starter_weapon=weapon)
+            self.gs.set_portrait(pid)
+        mode = getattr(self.gs, "pending_server_mode", "offline")
+        self.gs.new_run(starting_city=city_id, starter_weapon=weapon,
+                        server_mode=mode)
         self._goto("game")
 
     # ── update ────────────────────────────────────────────────────────────────

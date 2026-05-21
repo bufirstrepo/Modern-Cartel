@@ -596,7 +596,8 @@ class TestMenuScene:
         gs = GameState(gd)
         scene = MenuScene(gs)
         scene.handle_event(self._key(pygame.K_RETURN))   # Enter on New Game
-        assert scene.next_scene() == "character_select"
+        # New Game routes through server_lobby before character_select
+        assert scene.next_scene() == "server_lobby"
 
 
 # ── draw contract for Stage 5 scenes ─────────────────────────────────────────
