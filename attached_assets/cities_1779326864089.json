@@ -1,0 +1,376 @@
+{
+  "_comment": "Drug Wars Global — Cities data. 13 cities × 6 neighborhoods. Travel costs are symmetric: city A → B equals city B → A. Pulled from DESIGN.md §4 and §22.",
+  "_version": "1.0",
+
+  "cities": {
+    "nyc": {
+      "name": "New York",
+      "region": "north_america",
+      "country": "United States",
+      "lab_specialty": null,
+      "heat_multiplier": 1.0,
+      "is_starter_city": true,
+      "has_bank": true,
+      "healing": ["clinic", "hospital"],
+      "special_rules": null,
+      "neighborhoods": {
+        "slum": {"name": "Bronx", "price_modifier": 0.80},
+        "market": {"name": "Lower East Side", "price_modifier": 1.00},
+        "docks": {"name": "Brooklyn Waterfront", "price_modifier": 0.90},
+        "nightlife": {"name": "Manhattan Club Row", "price_modifier": 1.15},
+        "industrial": {"name": "Queens Industrial", "price_modifier": 0.95},
+        "elite": {"name": "Upper East Side", "price_modifier": 1.30}
+      }
+    },
+
+    "la": {
+      "name": "Los Angeles",
+      "region": "north_america",
+      "country": "United States",
+      "lab_specialty": "steroids",
+      "heat_multiplier": 1.0,
+      "is_starter_city": true,
+      "has_bank": true,
+      "healing": ["clinic", "hospital"],
+      "special_rules": null,
+      "neighborhoods": {
+        "slum": {"name": "South Central", "price_modifier": 0.80},
+        "market": {"name": "MacArthur Park", "price_modifier": 1.00},
+        "docks": {"name": "Port of Long Beach", "price_modifier": 0.90},
+        "nightlife": {"name": "Hollywood", "price_modifier": 1.15},
+        "industrial": {"name": "Vernon", "price_modifier": 0.95},
+        "elite": {"name": "Beverly Hills", "price_modifier": 1.30}
+      }
+    },
+
+    "miami": {
+      "name": "Miami",
+      "region": "north_america",
+      "country": "United States",
+      "lab_specialty": null,
+      "heat_multiplier": 1.1,
+      "is_starter_city": true,
+      "has_bank": true,
+      "healing": ["clinic", "hospital"],
+      "special_rules": null,
+      "neighborhoods": {
+        "slum": {"name": "Liberty City", "price_modifier": 0.80},
+        "market": {"name": "Little Havana", "price_modifier": 1.00},
+        "docks": {"name": "Miami River", "price_modifier": 0.90},
+        "nightlife": {"name": "South Beach", "price_modifier": 1.15},
+        "industrial": {"name": "Hialeah", "price_modifier": 0.95},
+        "elite": {"name": "Star Island", "price_modifier": 1.30}
+      }
+    },
+
+    "mexico_city": {
+      "name": "Mexico City",
+      "region": "central_america",
+      "country": "Mexico",
+      "lab_specialty": "meth_fentanyl",
+      "heat_multiplier": 1.2,
+      "is_starter_city": false,
+      "has_bank": true,
+      "healing": ["clinic", "hospital"],
+      "special_rules": null,
+      "neighborhoods": {
+        "slum": {"name": "Iztapalapa", "price_modifier": 0.80},
+        "market": {"name": "Tepito", "price_modifier": 1.00},
+        "docks": {"name": "Industrial Canal", "price_modifier": 0.90},
+        "nightlife": {"name": "Roma Norte", "price_modifier": 1.15},
+        "industrial": {"name": "Vallejo", "price_modifier": 0.95},
+        "elite": {"name": "Polanco", "price_modifier": 1.30}
+      }
+    },
+
+    "tijuana": {
+      "name": "Tijuana",
+      "region": "central_america",
+      "country": "Mexico",
+      "lab_specialty": "meth",
+      "heat_multiplier": 1.3,
+      "is_starter_city": false,
+      "has_bank": true,
+      "healing": ["hospital"],
+      "special_rules": null,
+      "neighborhoods": {
+        "slum": {"name": "Colonia Libertad", "price_modifier": 0.80},
+        "market": {"name": "Avenida Revolución", "price_modifier": 1.00},
+        "docks": {"name": "Border Crossing", "price_modifier": 0.90},
+        "nightlife": {"name": "Zona Norte", "price_modifier": 1.15},
+        "industrial": {"name": "Maquiladora District", "price_modifier": 0.95},
+        "elite": {"name": "Chapultepec", "price_modifier": 1.30}
+      }
+    },
+
+    "medellin": {
+      "name": "Medellín",
+      "region": "south_america",
+      "country": "Colombia",
+      "lab_specialty": "cocaine",
+      "heat_multiplier": 1.4,
+      "is_starter_city": false,
+      "has_bank": true,
+      "healing": ["hospital"],
+      "special_rules": null,
+      "neighborhoods": {
+        "slum": {"name": "Comuna 13", "price_modifier": 0.80},
+        "market": {"name": "El Centro", "price_modifier": 1.00},
+        "docks": {"name": "Rio Medellín", "price_modifier": 0.90},
+        "nightlife": {"name": "El Poblado", "price_modifier": 1.15},
+        "industrial": {"name": "Industrial Barrio", "price_modifier": 0.95},
+        "elite": {"name": "El Poblado Mansions", "price_modifier": 1.30}
+      }
+    },
+
+    "amsterdam": {
+      "name": "Amsterdam",
+      "region": "europe",
+      "country": "Netherlands",
+      "lab_specialty": "mdma_hashish",
+      "heat_multiplier": 0.9,
+      "is_starter_city": false,
+      "has_bank": true,
+      "healing": ["clinic", "hospital"],
+      "special_rules": null,
+      "neighborhoods": {
+        "slum": {"name": "Bijlmer", "price_modifier": 0.80},
+        "market": {"name": "Albert Cuyp", "price_modifier": 1.00},
+        "docks": {"name": "Amsterdam Harbor", "price_modifier": 0.90},
+        "nightlife": {"name": "Red Light District", "price_modifier": 1.15},
+        "industrial": {"name": "Westpoort", "price_modifier": 0.95},
+        "elite": {"name": "Herengracht", "price_modifier": 1.30}
+      }
+    },
+
+    "london": {
+      "name": "London",
+      "region": "europe",
+      "country": "United Kingdom",
+      "lab_specialty": null,
+      "heat_multiplier": 1.1,
+      "is_starter_city": false,
+      "has_bank": true,
+      "healing": ["clinic", "hospital"],
+      "special_rules": "consumption_hub",
+      "consumption_hub_drugs": {
+        "cocaine": 2.50,
+        "mdma": 2.20
+      },
+      "neighborhoods": {
+        "slum": {"name": "East London Estate", "price_modifier": 0.80},
+        "market": {"name": "Brick Lane", "price_modifier": 1.00},
+        "docks": {"name": "Thames Wharf", "price_modifier": 0.90},
+        "nightlife": {"name": "Shoreditch", "price_modifier": 1.15},
+        "industrial": {"name": "Park Royal", "price_modifier": 0.95},
+        "elite": {"name": "Mayfair", "price_modifier": 1.30}
+      }
+    },
+
+    "lagos": {
+      "name": "Lagos",
+      "region": "africa",
+      "country": "Nigeria",
+      "lab_specialty": null,
+      "heat_multiplier": 1.2,
+      "is_starter_city": false,
+      "has_bank": true,
+      "healing": ["hospital"],
+      "special_rules": "steroid_trap",
+      "hospital_quality_min": 0.30,
+      "hospital_quality_max": 0.80,
+      "neighborhoods": {
+        "slum": {"name": "Makoko", "price_modifier": 0.80},
+        "market": {"name": "Balogun Market", "price_modifier": 1.00},
+        "docks": {"name": "Apapa Port", "price_modifier": 0.90},
+        "nightlife": {"name": "Victoria Island", "price_modifier": 1.15},
+        "industrial": {"name": "Ikeja", "price_modifier": 0.95},
+        "elite": {"name": "Ikoyi", "price_modifier": 1.30}
+      }
+    },
+
+    "kabul": {
+      "name": "Kabul",
+      "region": "central_asia",
+      "country": "Afghanistan",
+      "lab_specialty": "opium_heroin",
+      "heat_multiplier": 1.5,
+      "is_starter_city": false,
+      "has_bank": false,
+      "healing": [],
+      "special_rules": "death_zone",
+      "us_military_encounter_chance": 0.05,
+      "neighborhoods": {
+        "slum": {"name": "Hillside District", "price_modifier": 0.80},
+        "market": {"name": "Mandawi Bazaar", "price_modifier": 1.00},
+        "docks": {"name": "Trucking Depot", "price_modifier": 0.90},
+        "nightlife": {"name": "Private Compound", "price_modifier": 1.15},
+        "industrial": {"name": "Industrial Outskirts", "price_modifier": 0.95},
+        "elite": {"name": "Wazir Akbar Khan", "price_modifier": 1.30}
+      }
+    },
+
+    "manila": {
+      "name": "Manila",
+      "region": "southeast_asia",
+      "country": "Philippines",
+      "lab_specialty": "yaba_meth",
+      "heat_multiplier": 1.3,
+      "is_starter_city": false,
+      "has_bank": true,
+      "healing": ["hospital"],
+      "special_rules": null,
+      "neighborhoods": {
+        "slum": {"name": "Tondo", "price_modifier": 0.80},
+        "market": {"name": "Divisoria", "price_modifier": 1.00},
+        "docks": {"name": "Manila Bay Port", "price_modifier": 0.90},
+        "nightlife": {"name": "Makati", "price_modifier": 1.15},
+        "industrial": {"name": "Caloocan", "price_modifier": 0.95},
+        "elite": {"name": "Forbes Park", "price_modifier": 1.30}
+      }
+    },
+
+    "bangkok": {
+      "name": "Bangkok",
+      "region": "southeast_asia",
+      "country": "Thailand",
+      "lab_specialty": "yaba_meth",
+      "heat_multiplier": 1.2,
+      "is_starter_city": false,
+      "has_bank": true,
+      "healing": ["clinic", "hospital"],
+      "special_rules": null,
+      "neighborhoods": {
+        "slum": {"name": "Khlong Toei", "price_modifier": 0.80},
+        "market": {"name": "Chatuchak", "price_modifier": 1.00},
+        "docks": {"name": "Klong Toey Port", "price_modifier": 0.90},
+        "nightlife": {"name": "Soi Cowboy", "price_modifier": 1.15},
+        "industrial": {"name": "Industrial Estate", "price_modifier": 0.95},
+        "elite": {"name": "Sukhumvit", "price_modifier": 1.30}
+      }
+    },
+
+    "hong_kong": {
+      "name": "Hong Kong",
+      "region": "east_asia",
+      "country": "China (SAR)",
+      "lab_specialty": "synthetic_precursors",
+      "heat_multiplier": 1.1,
+      "is_starter_city": false,
+      "has_bank": true,
+      "healing": ["clinic", "hospital"],
+      "special_rules": null,
+      "neighborhoods": {
+        "slum": {"name": "Kowloon Tenements", "price_modifier": 0.80},
+        "market": {"name": "Temple Street", "price_modifier": 1.00},
+        "docks": {"name": "Victoria Harbour", "price_modifier": 0.90},
+        "nightlife": {"name": "Lan Kwai Fong", "price_modifier": 1.15},
+        "industrial": {"name": "Kwun Tong", "price_modifier": 0.95},
+        "elite": {"name": "The Peak", "price_modifier": 1.30}
+      }
+    }
+  },
+
+  "travel_routes": {
+    "_comment": "Base travel costs in USD. Symmetric: routes apply both directions. Format key: 'origin_destination' alphabetically sorted. Pulled from DESIGN.md §22.2.",
+
+    "intra_us": {
+      "la_nyc": 50,
+      "miami_nyc": 50,
+      "la_miami": 50
+    },
+
+    "north_america": {
+      "mexico_city_nyc": 200,
+      "la_mexico_city": 200,
+      "mexico_city_miami": 200,
+      "nyc_tijuana": 150,
+      "la_tijuana": 150,
+      "miami_tijuana": 150,
+      "mexico_city_tijuana": 80
+    },
+
+    "americas_hemisphere": {
+      "medellin_nyc": 400,
+      "la_medellin": 400,
+      "medellin_miami": 400,
+      "medellin_mexico_city": 300,
+      "medellin_tijuana": 350
+    },
+
+    "transatlantic": {
+      "amsterdam_nyc": 800,
+      "amsterdam_la": 800,
+      "amsterdam_miami": 800,
+      "london_nyc": 880,
+      "la_london": 880,
+      "london_miami": 880,
+      "lagos_nyc": 1200,
+      "la_lagos": 1200,
+      "lagos_miami": 1200
+    },
+
+    "europe_internal": {
+      "amsterdam_london": 240,
+      "amsterdam_lagos": 600,
+      "lagos_london": 700
+    },
+
+    "americas_asia": {
+      "hong_kong_nyc": 1500,
+      "hong_kong_la": 1500,
+      "hong_kong_miami": 1500,
+      "bangkok_nyc": 1500,
+      "bangkok_la": 1500,
+      "bangkok_miami": 1500,
+      "manila_nyc": 1500,
+      "la_manila": 1500,
+      "manila_miami": 1500
+    },
+
+    "europe_asia": {
+      "amsterdam_hong_kong": 1000,
+      "amsterdam_bangkok": 1000,
+      "amsterdam_manila": 1000,
+      "hong_kong_london": 1050,
+      "bangkok_london": 1050,
+      "london_manila": 1050
+    },
+
+    "asia_internal": {
+      "bangkok_hong_kong": 300,
+      "hong_kong_manila": 300,
+      "bangkok_manila": 300
+    },
+
+    "kabul_routes": {
+      "_comment": "Death Zone tax — Kabul has no commercial flights, all routes premium-priced",
+      "kabul_nyc": 3000,
+      "kabul_la": 3000,
+      "kabul_miami": 3000,
+      "kabul_london": 2150,
+      "amsterdam_kabul": 2100,
+      "bangkok_kabul": 2000,
+      "hong_kong_kabul": 2000,
+      "kabul_manila": 2000,
+      "kabul_lagos": 2100,
+      "kabul_mexico_city": 2800,
+      "kabul_tijuana": 2900,
+      "kabul_medellin": 2700
+    },
+
+    "_missing_routes_note": "Any city pair not listed here is computed by graph pathfinding through intermediate cities (e.g. Mexico City ↔ Amsterdam routes via NYC or via London). For v1 implementation, assume any unlisted pair uses the cheapest 2-hop path."
+  },
+
+  "high_risk_direct_routes": {
+    "_comment": "These pairs trigger risk_multiplier = 1.60 per DESIGN.md §22.3. Direct routes only — breaking the trip into legs avoids the premium.",
+    "pairs": [
+      ["kabul", "nyc"],
+      ["kabul", "la"],
+      ["kabul", "miami"],
+      ["medellin", "nyc"],
+      ["la", "medellin"],
+      ["medellin", "miami"]
+    ]
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "_comment": "Drug Wars Global — Tunable Constants. Every balance number lives here. Pulled from DESIGN.md §23. Edit values here without touching code.",
+  "_version": "1.0",
+
+  "travel": {
+    "fluctuation_min": 0.82,
+    "fluctuation_max": 1.28,
+    "high_risk_route_multiplier": 1.60,
+    "high_risk_source_cities": ["kabul", "medellin"],
+    "high_enforcement_destinations": ["nyc", "la", "miami"]
+  },
+
+  "combat": {
+    "hit_roll_target": 50,
+    "escape_roll_target": 30,
+    "steroid_buff_per_compound": 5,
+    "steroid_3_stack_bonus": 10,
+    "steroid_agility_bonus": 10,
+    "agility_compounds": ["anavar", "winstrol"],
+    "enemy_tier_penalty": {
+      "local": 0,
+      "fbi": -10,
+      "military": -25,
+      "strike_team": -40
+    },
+    "concealability_pre_check_target": 50
+  },
+
+  "customs": {
+    "tier4_plus_triggers_check": true,
+    "enforcement_levels": {
+      "nyc": 50,
+      "la": 50,
+      "miami": 50,
+      "london": 50,
+      "amsterdam": 30,
+      "hong_kong": 30,
+      "mexico_city": 30,
+      "tijuana": 30,
+      "medellin": 30,
+      "bangkok": 30,
+      "manila": 30,
+      "lagos": 10,
+      "kabul": 10
+    },
+    "fail_heat_increase": 20,
+    "tier5_plus_blocked": true
+  },
+
+  "economy": {
+    "bank_daily_interest": 0.02,
+    "bank_seizure_fbi_heat_threshold": 50,
+    "bank_seizure_percentage": 0.50,
+    "arrest_cash_loss_percentage": 0.50,
+    "loan_shark_daily_interest": 0.10,
+    "loan_shark_max_borrow_multiplier": 2.0,
+    "loan_shark_default_days": 7,
+    "hit_squad_respawn_days": 3,
+    "hit_squad_tier": 3,
+    "hit_squad_count": 3,
+    "t3_market_update_interval_minutes": 5,
+    "t3_factor_min": 0.7,
+    "t3_factor_max": 1.5,
+    "volatility_min_pct": 0.00,
+    "volatility_max_pct": 0.40
+  },
+
+  "starting_state": {
+    "cash": 5000,
+    "debt": 5000,
+    "bank": 0,
+    "inventory_capacity": 100,
+    "starting_cities": ["nyc", "la", "miami"],
+    "starter_melee_options": ["bat", "knife", "knuckles"],
+    "health": 100,
+    "liver_health": 100,
+    "kidney_health": 100,
+    "cardio_health": 100
+  },
+
+  "buyback_insurance": {
+    "cost": 1000000,
+    "respawn_cash": 250000,
+    "respawn_debt": 500000,
+    "available_in_cities_with_bank": true,
+    "stackable": false
+  },
+
+  "steroids": {
+    "cycle_min_days": 14,
+    "cycle_max_days": 56,
+    "max_stack_size": 3,
+    "back_to_back_allowed": true,
+    "organ_damage_per_day_clean": 1,
+    "organ_damage_per_day_dirty_multiplier_min": 2.0,
+    "organ_damage_per_day_dirty_multiplier_max": 3.0,
+    "debuff_threshold": 30,
+    "death_risk_threshold": 10
+  },
+
+  "heat": {
+    "tier_max": 100,
+    "local_decay_on_city_change": true,
+    "fbi_decay": false,
+    "military_decay": false,
+    "international_decay": false
+  },
+
+  "corpse_loot": {
+    "enabled_in_modes": ["war_zone", "friend_room_war"],
+    "decay_days": 30,
+    "search_roll_target": 50,
+    "freshness_bonus_max": 40,
+    "freshness_bonus_min": 10,
+    "value_bonus_max": 20,
+    "search_action_day_cost": 1
+  },
+
+  "intra_city_events": {
+    "probability": 0.20,
+    "event_weights": {
+      "mugging": 15,
+      "informant_tip": 12,
+      "undercover_cop": 12,
+      "rare_steroid_offer": 8,
+      "nothing": 53
+    }
+  },
+
+  "server": {
+    "war_zone_player_cap": 16,
+    "friend_room_player_cap_min": 4,
+    "friend_room_player_cap_max": 16,
+    "friend_room_idle_archive_days": 30,
+    "offline_fallback_enabled": true
+  },
+
+  "concealability": {
+    "tier_concealability_default": {
+      "1": 95,
+      "2": 70,
+      "3": 35,
+      "4": 15,
+      "5": 5,
+      "6": 0
+    }
+  }
+}

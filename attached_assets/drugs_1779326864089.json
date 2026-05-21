@@ -1,0 +1,471 @@
+{
+  "_comment": "Drug Wars Global — Drugs and per-city base prices. 20 drugs × 13 cities = 260 base prices. Pulled from DESIGN.md §5 and §22.5.",
+  "_version": "1.0",
+  "_methodology": "Each drug has a global_average baseline reflecting its real-world rarity and market value. Per-city base prices follow city-type rules: source=5-15% of avg, transit=30-50%, normal=80-120%, distant=150-300%. London cocaine/MDMA are premium (200-300%, 180-250%). Final price in-game = base_price × neighborhood_modifier × volatility × event_multiplier × T3_factor.",
+  "_units": "Price is per unit. A 'unit' is one standard dose: 1g for powders, 1 tablet for pills, 1 sheet/dose for LSD, 1 vial for liquids.",
+
+  "drugs": {
+    "marijuana": {
+      "name": "Marijuana",
+      "class": "cannabis",
+      "tier": "starter",
+      "global_average": 12,
+      "city_prices": {
+        "amsterdam": 2,
+        "mexico_city": 5,
+        "tijuana": 4,
+        "manila": 6,
+        "bangkok": 5,
+        "lagos": 7,
+        "medellin": 6,
+        "nyc": 12,
+        "la": 10,
+        "miami": 11,
+        "london": 14,
+        "hong_kong": 18,
+        "kabul": 8
+      }
+    },
+
+    "hashish": {
+      "name": "Hashish",
+      "class": "cannabis",
+      "tier": "starter",
+      "global_average": 18,
+      "city_prices": {
+        "amsterdam": 3,
+        "kabul": 4,
+        "mexico_city": 8,
+        "tijuana": 9,
+        "medellin": 14,
+        "bangkok": 12,
+        "manila": 14,
+        "lagos": 10,
+        "nyc": 22,
+        "la": 20,
+        "miami": 20,
+        "london": 25,
+        "hong_kong": 28
+      }
+    },
+
+    "spice": {
+      "name": "Spice/K2",
+      "class": "cannabis",
+      "tier": "mid",
+      "global_average": 30,
+      "city_prices": {
+        "hong_kong": 9,
+        "bangkok": 12,
+        "manila": 12,
+        "tijuana": 14,
+        "mexico_city": 16,
+        "lagos": 18,
+        "medellin": 26,
+        "amsterdam": 28,
+        "nyc": 32,
+        "la": 30,
+        "miami": 30,
+        "london": 38,
+        "kabul": 22
+      }
+    },
+
+    "cocaine": {
+      "name": "Cocaine",
+      "class": "stimulant",
+      "tier": "premium",
+      "global_average": 100,
+      "city_prices": {
+        "medellin": 12,
+        "tijuana": 35,
+        "mexico_city": 40,
+        "lagos": 75,
+        "miami": 90,
+        "nyc": 110,
+        "la": 95,
+        "amsterdam": 130,
+        "manila": 150,
+        "bangkok": 145,
+        "hong_kong": 160,
+        "kabul": 220,
+        "london": 250
+      }
+    },
+
+    "crack": {
+      "name": "Crack",
+      "class": "stimulant",
+      "tier": "mid",
+      "global_average": 40,
+      "city_prices": {
+        "medellin": 6,
+        "tijuana": 14,
+        "mexico_city": 16,
+        "nyc": 38,
+        "la": 36,
+        "miami": 40,
+        "lagos": 35,
+        "amsterdam": 50,
+        "london": 55,
+        "manila": 60,
+        "bangkok": 58,
+        "hong_kong": 65,
+        "kabul": 80
+      }
+    },
+
+    "meth": {
+      "name": "Methamphetamine",
+      "class": "stimulant",
+      "tier": "mid",
+      "global_average": 50,
+      "city_prices": {
+        "tijuana": 6,
+        "mexico_city": 7,
+        "manila": 8,
+        "bangkok": 8,
+        "medellin": 22,
+        "lagos": 40,
+        "la": 50,
+        "nyc": 55,
+        "miami": 52,
+        "amsterdam": 60,
+        "london": 65,
+        "hong_kong": 60,
+        "kabul": 75
+      }
+    },
+
+    "yaba": {
+      "name": "Yaba",
+      "class": "stimulant",
+      "tier": "mid",
+      "global_average": 35,
+      "city_prices": {
+        "bangkok": 4,
+        "manila": 5,
+        "hong_kong": 12,
+        "mexico_city": 28,
+        "tijuana": 30,
+        "lagos": 35,
+        "medellin": 38,
+        "amsterdam": 42,
+        "nyc": 50,
+        "la": 48,
+        "miami": 48,
+        "london": 55,
+        "kabul": 30
+      }
+    },
+
+    "flakka": {
+      "name": "Flakka",
+      "class": "stimulant",
+      "tier": "exotic",
+      "global_average": 60,
+      "city_prices": {
+        "hong_kong": 12,
+        "manila": 18,
+        "bangkok": 18,
+        "mexico_city": 25,
+        "tijuana": 28,
+        "lagos": 35,
+        "medellin": 48,
+        "amsterdam": 60,
+        "miami": 65,
+        "nyc": 70,
+        "la": 68,
+        "london": 80,
+        "kabul": 55
+      }
+    },
+
+    "heroin": {
+      "name": "Heroin",
+      "class": "opioid",
+      "tier": "premium",
+      "global_average": 80,
+      "city_prices": {
+        "kabul": 8,
+        "bangkok": 25,
+        "manila": 28,
+        "hong_kong": 35,
+        "amsterdam": 70,
+        "medellin": 55,
+        "mexico_city": 45,
+        "tijuana": 50,
+        "lagos": 60,
+        "nyc": 110,
+        "la": 100,
+        "miami": 105,
+        "london": 130
+      }
+    },
+
+    "opium": {
+      "name": "Opium",
+      "class": "opioid",
+      "tier": "mid",
+      "global_average": 45,
+      "city_prices": {
+        "kabul": 5,
+        "bangkok": 15,
+        "manila": 18,
+        "hong_kong": 22,
+        "amsterdam": 38,
+        "medellin": 35,
+        "mexico_city": 30,
+        "tijuana": 32,
+        "lagos": 40,
+        "nyc": 60,
+        "la": 55,
+        "miami": 55,
+        "london": 70
+      }
+    },
+
+    "fentanyl": {
+      "name": "Fentanyl",
+      "class": "opioid",
+      "tier": "premium",
+      "global_average": 200,
+      "city_prices": {
+        "mexico_city": 22,
+        "tijuana": 28,
+        "hong_kong": 60,
+        "manila": 65,
+        "bangkok": 65,
+        "medellin": 80,
+        "lagos": 130,
+        "amsterdam": 170,
+        "kabul": 110,
+        "la": 200,
+        "nyc": 220,
+        "miami": 210,
+        "london": 260
+      }
+    },
+
+    "carfentanil": {
+      "name": "Carfentanil",
+      "class": "opioid",
+      "tier": "exotic",
+      "global_average": 450,
+      "city_prices": {
+        "hong_kong": 60,
+        "bangkok": 70,
+        "manila": 75,
+        "mexico_city": 110,
+        "tijuana": 130,
+        "medellin": 200,
+        "amsterdam": 380,
+        "lagos": 320,
+        "kabul": 250,
+        "la": 480,
+        "nyc": 500,
+        "miami": 490,
+        "london": 600
+      }
+    },
+
+    "u47700": {
+      "name": "U-47700",
+      "class": "opioid",
+      "tier": "exotic",
+      "global_average": 250,
+      "city_prices": {
+        "hong_kong": 40,
+        "bangkok": 50,
+        "manila": 55,
+        "mexico_city": 90,
+        "tijuana": 100,
+        "medellin": 140,
+        "amsterdam": 230,
+        "lagos": 180,
+        "kabul": 160,
+        "la": 260,
+        "nyc": 280,
+        "miami": 270,
+        "london": 330
+      }
+    },
+
+    "krokodil": {
+      "name": "Krokodil",
+      "class": "opioid",
+      "tier": "exotic",
+      "global_average": 35,
+      "city_prices": {
+        "kabul": 4,
+        "lagos": 12,
+        "tijuana": 18,
+        "mexico_city": 20,
+        "manila": 22,
+        "bangkok": 24,
+        "medellin": 28,
+        "hong_kong": 30,
+        "amsterdam": 38,
+        "nyc": 60,
+        "la": 55,
+        "miami": 58,
+        "london": 70
+      }
+    },
+
+    "lsd": {
+      "name": "LSD",
+      "class": "psychedelic",
+      "tier": "premium",
+      "global_average": 25,
+      "city_prices": {
+        "amsterdam": 6,
+        "hong_kong": 10,
+        "bangkok": 12,
+        "manila": 14,
+        "medellin": 22,
+        "mexico_city": 24,
+        "tijuana": 26,
+        "lagos": 28,
+        "la": 28,
+        "nyc": 32,
+        "miami": 30,
+        "london": 38,
+        "kabul": 45
+      }
+    },
+
+    "mushrooms": {
+      "name": "Mushrooms",
+      "class": "psychedelic",
+      "tier": "mid",
+      "global_average": 30,
+      "city_prices": {
+        "amsterdam": 8,
+        "manila": 18,
+        "bangkok": 16,
+        "mexico_city": 20,
+        "tijuana": 22,
+        "medellin": 24,
+        "hong_kong": 32,
+        "la": 28,
+        "nyc": 32,
+        "miami": 30,
+        "lagos": 35,
+        "london": 38,
+        "kabul": 50
+      }
+    },
+
+    "pcp": {
+      "name": "PCP",
+      "class": "dissociative",
+      "tier": "mid",
+      "global_average": 45,
+      "city_prices": {
+        "mexico_city": 12,
+        "tijuana": 14,
+        "manila": 32,
+        "bangkok": 30,
+        "hong_kong": 35,
+        "medellin": 38,
+        "lagos": 40,
+        "amsterdam": 48,
+        "la": 45,
+        "nyc": 50,
+        "miami": 48,
+        "london": 55,
+        "kabul": 60
+      }
+    },
+
+    "ketamine": {
+      "name": "Ketamine",
+      "class": "dissociative",
+      "tier": "mid",
+      "global_average": 60,
+      "city_prices": {
+        "hong_kong": 12,
+        "bangkok": 18,
+        "manila": 22,
+        "amsterdam": 55,
+        "mexico_city": 45,
+        "tijuana": 48,
+        "medellin": 52,
+        "lagos": 55,
+        "la": 60,
+        "nyc": 65,
+        "miami": 62,
+        "london": 75,
+        "kabul": 80
+      }
+    },
+
+    "dmt": {
+      "name": "DMT",
+      "class": "psychedelic",
+      "tier": "premium",
+      "global_average": 90,
+      "city_prices": {
+        "medellin": 12,
+        "amsterdam": 70,
+        "manila": 60,
+        "bangkok": 55,
+        "mexico_city": 38,
+        "tijuana": 42,
+        "hong_kong": 85,
+        "lagos": 75,
+        "la": 95,
+        "nyc": 110,
+        "miami": 100,
+        "london": 130,
+        "kabul": 140
+      }
+    },
+
+    "mdma": {
+      "name": "MDMA",
+      "class": "psychedelic",
+      "tier": "premium",
+      "global_average": 80,
+      "city_prices": {
+        "amsterdam": 8,
+        "hong_kong": 35,
+        "bangkok": 32,
+        "manila": 38,
+        "medellin": 65,
+        "mexico_city": 55,
+        "tijuana": 60,
+        "lagos": 70,
+        "nyc": 90,
+        "la": 85,
+        "miami": 90,
+        "kabul": 110,
+        "london": 200
+      }
+    }
+  },
+
+  "_arbitrage_examples": {
+    "amsterdam_mdma_to_london_elite": {
+      "buy": "Amsterdam port (0.90) MDMA = $8 × 0.90 = $7.20/unit",
+      "sell": "London elite (1.30) MDMA = $200 × 1.30 = $260/unit",
+      "spread": "36× markup before travel costs and risk premium"
+    },
+    "kabul_heroin_to_la_via_london": {
+      "buy": "Kabul market (1.00) heroin = $8/unit",
+      "via_london_sell": "LA elite (1.30) heroin = $100 × 1.30 = $130/unit",
+      "spread": "16× markup, two travel legs, two customs rolls, no risk premium"
+    },
+    "kabul_heroin_to_la_direct": {
+      "buy": "Kabul market (1.00) heroin = $8/unit",
+      "sell": "LA elite (1.30) heroin = $100 × 1.30 = $130/unit",
+      "spread": "16× markup, one travel leg, one customs roll, 1.60× risk premium on travel cost"
+    },
+    "medellin_cocaine_to_london_elite": {
+      "buy": "Medellín slum (0.80) cocaine = $12 × 0.80 = $9.60/unit",
+      "sell": "London elite (1.30) cocaine = $250 × 1.30 = $325/unit",
+      "spread": "34× markup, transatlantic travel, customs check"
+    }
+  }
+}
