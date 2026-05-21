@@ -62,7 +62,14 @@
     "t3_factor_min": 0.7,
     "t3_factor_max": 1.5,
     "volatility_min_pct": 0.00,
-    "volatility_max_pct": 0.40
+    "volatility_max_pct": 0.40,
+    "max_labs_per_city": 2,
+    "base_lab_cost": 50000,
+    "lab_quality_min": 0.5,
+    "lab_quality_max": 1.5,
+    "lab_production_min": 5,
+    "lab_production_max": 20,
+    "lab_raid_base_probability": 0.02
   },
 
   "starting_state": {

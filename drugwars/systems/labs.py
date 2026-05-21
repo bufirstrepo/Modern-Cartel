@@ -79,7 +79,7 @@ def can_build_lab(
     """
     if not city.lab_specialty:
         return False, f"{city.name} has no lab specialty — labs cannot be built here"
-    max_labs = constants.economy.get("max_labs_per_city", 2)
+    max_labs = constants.economy["max_labs_per_city"]
     if labs_in_city >= max_labs:
         return False, f"Already at max labs ({max_labs}) in {city.name}"
     return True, ""
@@ -95,7 +95,7 @@ def build_cost(constants: GameConstants) -> int:
     Returns:
         Integer cost in USD.
     """
-    return constants.economy.get("base_lab_cost", 50_000)
+    return constants.economy["base_lab_cost"]
 
 
 def build_lab(
@@ -117,8 +117,8 @@ def build_lab(
         A new Lab dataclass instance.
     """
     r = rng or random
-    qmin = constants.economy.get("lab_quality_min", 0.5)
-    qmax = constants.economy.get("lab_quality_max", 1.5)
+    qmin = constants.economy["lab_quality_min"]
+    qmax = constants.economy["lab_quality_max"]
     quality = r.uniform(qmin, qmax)
     return Lab(
         city_id=city.id,
@@ -153,8 +153,8 @@ def daily_yield(
     if lab.destroyed:
         return 0
     r = rng or random
-    pmin = constants.economy.get("lab_production_min", 5)
-    pmax = constants.economy.get("lab_production_max", 20)
+    pmin = constants.economy["lab_production_min"]
+    pmax = constants.economy["lab_production_max"]
     base = r.randint(pmin, pmax)
     return max(0, round(base * lab.quality))
 
@@ -185,7 +185,7 @@ def advance_lab_day(
     r = rng or random
 
     # Raid check — probability scales with heat
-    raid_base = constants.economy.get("lab_raid_base_probability", 0.02)
+    raid_base = constants.economy["lab_raid_base_probability"]
     heat_factor = min(1.0, heat_total / 400.0)
     raid_chance = raid_base + heat_factor * raid_base * 4
     if r.random() < raid_chance:
